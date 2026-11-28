@@ -1,1 +1,7 @@
-yt-dlp
+# yt-dlp con sus extras:
+#   default -> componentes necesarios para YouTube (yt-dlp-ejs, requests, etc.)
+#   deno    -> runtime de JavaScript que YouTube exige hoy para resolver los links
+# Requiere Python 3.11 o superior.
+yt-dlp[default,deno]>=2026.11.23
+# ffmpeg empaquetado (se usa solo si no hay un ffmpeg instalado en el sistema)
+imageio-ffmpeg>=0.6.0

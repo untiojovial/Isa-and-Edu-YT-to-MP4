@@ -15,9 +15,27 @@ Incluye dos formas de usarlo:
 
 Los MP4 se guardan en la carpeta [`outputs/`](outputs).
 
+## Inicio rápido (recomendado)
+
+Solo necesitás **Python 3.11+** instalado (marcá "Add python.exe to PATH"
+en Windows). Después:
+
+- **Windows:** descargá el proyecto y hacé doble clic en
+  **`Abrir Convertidor.bat`**.
+- **macOS / Linux:** `./abrir.sh`
+
+La primera vez crea el entorno e instala todo solo (`yt-dlp`, un runtime de
+JavaScript y ffmpeg, sin instalar nada más a mano). En cada apertura
+actualiza `yt-dlp` automáticamente, porque YouTube cambia seguido y las
+versiones viejas dejan de funcionar. Los MP4 quedan en `outputs/`.
+
+Si preferís hacerlo manualmente, seguí las secciones de abajo.
+
 ## Requisitos
 
-1. **Python 3.8 o superior.** Revisa tu versión con:
+1. **Python 3.11 o superior.** (Las versiones nuevas de `yt-dlp` ya no
+   funcionan con Python más viejo, y `pip` en silencio instala una versión
+   vieja que YouTube rechaza.) Revisa tu versión con:
 
    ```
    python3 --version
@@ -31,6 +49,11 @@ Los MP4 se guardan en la carpeta [`outputs/`](outputs).
    > pasos de esta guía.
 
 2. **ffmpeg** (necesario para unir el video y el audio en un solo MP4).
+
+   > **Opcional:** `requirements.txt` ya instala una copia de ffmpeg
+   > (`imageio-ffmpeg`) que el programa usa automáticamente si no tenés
+   > ffmpeg en el sistema. Podés saltear este paso; instalarlo a mano solo
+   > hace falta si querés usar el `ffmpeg` de tu sistema.
 
    - **Windows:** la forma más simple es con `winget` (ya viene instalado en
      Windows 10/11) desde PowerShell:
@@ -195,6 +218,15 @@ para mostrar el avance en una barra de progreso.
   script otra vez. Confirmá con `ffmpeg -version` en la ventana nueva antes
   de reintentar.
 
+- **`ERROR: [youtube] ...: This video is not available`**
+  Casi siempre es `yt-dlp` desactualizado, o una instalación vieja sin el
+  runtime de JavaScript que YouTube exige hoy. Solución: abrí con
+  `Abrir Convertidor.bat` (actualiza solo) o corré
+  `pip install -U -r requirements.txt` dentro del entorno del proyecto.
+  Si persiste con *todos* los videos, revisá que tu Python sea 3.11+. Si
+  falla solo con un video concreto, probá abrirlo en el navegador: puede
+  ser privado, borrado o bloqueado en tu país.
+
 - **`HTTP Error 403: Forbidden` o "Sign in to confirm you're not a bot"**
   YouTube cambia seguido sus protecciones anti-bot y a veces bloquea
   versiones viejas de `yt-dlp`. Actualizalo así:
@@ -232,7 +264,9 @@ para mostrar el avance en una barra de progreso.
 Isa-and-Edu-YT-to-MP4/
 ├── main.py            # script principal (línea de comandos)
 ├── interfaz.py         # interfaz gráfica ligera (tkinter)
-├── requirements.txt   # dependencias (yt-dlp)
+├── requirements.txt   # dependencias (yt-dlp, deno, ffmpeg empaquetado)
+├── Abrir Convertidor.bat  # Windows: instala, actualiza y abre la interfaz
+├── abrir.sh           # macOS/Linux: lo mismo
 ├── outputs/           # acá se guardan los MP4 descargados
 ├── .gitignore
 └── README.md

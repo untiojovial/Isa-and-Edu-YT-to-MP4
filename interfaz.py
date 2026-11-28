@@ -13,14 +13,11 @@ mientras yt-dlp trabaja, y una barra de progreso se actualiza en vivo
 usando los progress_hooks de yt-dlp.
 """
 
-import os
 import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-import yt_dlp
-
-from main import OUTPUT_DIR
+from main import OUTPUT_DIR, download_mp4, friendly_error
 
 APP_TITLE = "YT to MP4"
 
@@ -69,21 +66,10 @@ class App(tk.Tk):
         threading.Thread(target=self._download_thread, args=(url,), daemon=True).start()
 
     def _download_thread(self, url: str) -> None:
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-        ydl_opts = {
-            "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
-            "outtmpl": os.path.join(OUTPUT_DIR, "%(title)s.%(ext)s"),
-            "noplaylist": True,
-            "merge_output_format": "mp4",
-            "progress_hooks": [self._progress_hook],
-        }
-
         try:
-            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                ydl.download([url])
-        except yt_dlp.utils.DownloadError as error:
-            self.after(0, self._on_error, str(error))
+            download_mp4(url, self._progress_hook)
+        except Exception as error:  # DownloadError u otro: siempre re-habilitar el botón
+            self.after(0, self._on_error, friendly_error(str(error)))
             return
 
         self.after(0, self._on_success)
