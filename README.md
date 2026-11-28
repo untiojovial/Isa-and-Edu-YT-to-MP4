@@ -15,23 +15,98 @@ Incluye dos formas de usarlo:
 
 Los MP4 se guardan en la carpeta [`outputs/`](outputs).
 
-## Inicio rápido (recomendado)
+## Inicio rápido (para quien no sabe de programación)
 
-Solo necesitás **Python 3.11+** instalado (marcá "Add python.exe to PATH"
-en Windows). Después:
+### Primera vez en Windows
 
-- **Windows:** descargá el proyecto y hacé doble clic en
-  **`Abrir Convertidor.bat`**.
-- **macOS / Linux:** `./abrir.sh`
+1. **Instalá Python** (una sola vez). Entrá a
+   <https://www.python.org/downloads/>, descargá la versión más nueva
+   (tiene que ser **3.11 o superior**) y abrí el instalador.
+   **Importante:** en la primera pantalla marcá la casilla
+   **"Add python.exe to PATH"** y después tocá "Install Now".
 
-La primera vez crea el entorno e instala todo solo (`yt-dlp`, un runtime de
-JavaScript y ffmpeg, sin instalar nada más a mano). En cada apertura
-actualiza `yt-dlp` automáticamente, porque YouTube cambia seguido y las
-versiones viejas dejan de funcionar. Los MP4 quedan en `outputs/`.
+2. **Descargá el proyecto.** En esta página de GitHub tocá el botón verde
+   **`<> Code`** y después **`Download ZIP`**. Se baja un archivo `.zip`.
 
-Si preferís hacerlo manualmente, seguí las secciones de abajo.
+3. **Descomprimilo.** Clic derecho sobre el `.zip` → **"Extraer todo..."**
+   → "Extraer". Se crea una carpeta con los archivos del proyecto. Entrá a
+   esa carpeta.
 
-## Requisitos
+4. **Abrí el programa:** hacé doble clic en **`Abrir Convertidor.bat`**.
+
+   - Si Windows muestra "Windows protegió su PC", tocá **"Más
+     información"** → **"Ejecutar de todas formas"** (es normal con
+     archivos descargados de internet).
+   - Se abre una ventana negra que dice *"Preparando el programa por
+     primera vez..."*. **La primera vez tarda varios minutos** (puede ser
+     5 o más, según tu internet) porque descarga todo lo necesario. No la
+     cierres: parece que no pasa nada, pero está trabajando. Cuando
+     termina, la ventana negra se cierra sola y aparece la ventana
+     **"YT to MP4"**.
+
+5. **Usalo:** pegá el link de YouTube, tocá **"Descargar MP4"** y esperá a
+   que termine el aviso "Descarga completa". El video queda en la carpeta
+   **`outputs`**, dentro de la carpeta del proyecto.
+
+### Las próximas veces
+
+Solo hacé doble clic en **`Abrir Convertidor.bat`**. Ya no tarda: se abre
+en unos segundos (se queda un momento en "Buscando actualizaciones..." y
+luego aparece la ventana). **Siempre abrilo con ese archivo**, no con
+otro, porque así se mantiene actualizado solo.
+
+### Ya lo tenía instalado y dejó de funcionar (cómo actualizar)
+
+YouTube cambia seguido y las versiones viejas se rompen (el error típico
+es *"This video is not available"*). Para arreglarlo:
+
+1. Cerrá el programa si está abierto.
+2. Descargá de nuevo el proyecto desde GitHub (**`<> Code`** →
+   **`Download ZIP`**) y descomprimilo en una carpeta **nueva**.
+   *(Si lo tenías con git, alcanza con `git pull`.)*
+3. Si querés conservar tus videos, copiá el contenido de la carpeta
+   `outputs` vieja a la nueva.
+4. Abrí **`Abrir Convertidor.bat`** de la carpeta nueva y esperá: va a
+   tardar como la primera vez.
+5. Ya podés borrar la carpeta vieja.
+
+> Si preferís no empezar de cero y la carpeta vieja tiene una subcarpeta
+> llamada `venv`, borrala y abrí el `.bat` nuevo: se vuelve a crear con
+> todo actualizado.
+
+Mientras uses `Abrir Convertidor.bat`, **no hace falta repetir esto**:
+actualiza `yt-dlp` solo en cada apertura. Solo hace falta si cambió el
+proyecto en sí (por ejemplo, esta guía).
+
+### macOS / Linux
+
+Instalá Python 3.11+ (<https://www.python.org/downloads/>), abrí una
+terminal en la carpeta del proyecto y ejecutá:
+
+```
+./abrir.sh
+```
+
+Igual que en Windows: la primera vez tarda más; después se abre rápido.
+(En Linux puede hacer falta `sudo apt install python3-tk`.)
+
+### Si algo sale mal
+
+- **"No se encontró Python"** → no marcaste "Add python.exe to PATH".
+  Desinstalá Python, volvé a instalarlo marcando esa casilla y reintentá.
+- **Dice que se necesita Python 3.11 o superior** → instalá una versión
+  más nueva desde python.org.
+- **Dice "No se pudieron instalar/actualizar las dependencias"** →
+  revisá tu conexión a internet y abrilo de nuevo.
+- **El video no baja pero otros sí** → ese video puede ser privado,
+  borrado o bloqueado en tu país. Probá abrirlo en el navegador.
+- Más casos en [Solución de problemas](#solución-de-problemas).
+
+Todo lo que sigue (Requisitos, Instalación, Uso) es la **forma manual**
+para quien prefiere usar la terminal; si seguiste esta sección no lo
+necesitás.
+
+## Requisitos (forma manual)
 
 1. **Python 3.11 o superior.** (Las versiones nuevas de `yt-dlp` ya no
    funcionan con Python más viejo, y `pip` en silencio instala una versión
